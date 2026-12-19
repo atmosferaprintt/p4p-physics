@@ -1,0 +1,181 @@
+/* POUND4PADEL · вариант 04 «ФИЗИКА» · страница «Афиша» (первый чемпионат). Общие части в style.css */
+
+/* ---------- 1. первый экран: тёмное окно с текстом и видео ---------- */
+.ev-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px;
+  height: max(620px, min(100svh, 1000px)); padding: var(--hdr) 16px 16px;
+}
+.ev-card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: clamp(26px, 3.4vw, 56px); border-radius: var(--r-xl); color: var(--paper); overflow: hidden;
+  background: radial-gradient(120% 90% at 30% 110%, #1E4FB8 0%, #1448A3 24%, #0E2A66 56%, #0B1630 86%);
+}
+.ev-page { font: 700 15px/1.2 var(--f-body); display: flex; align-items: center; gap: 10px; color: var(--paper); }
+.ev-page::before { content: ""; width: 26px; height: 1.5px; background: var(--lime); }
+.ev-card__main { display: grid; justify-items: start; gap: 24px; }
+.ev-h1 { font: 600 clamp(48px, 5.5vw, 108px)/.88 var(--f-head); text-transform: uppercase; letter-spacing: -.005em; color: var(--paper); }
+.ev-h1 span { display: block; }
+.ev-h1 span:last-child { color: var(--lime); }
+.ev-dates { font-size: clamp(28px, 2.6vw, 44px); margin: 4px 0 0 -2px; white-space: nowrap; }
+.ev-lead { color: rgba(238, 240, 243, .86); max-width: 26em; }
+.ev-hero__video { height: 100%; aspect-ratio: 4 / 5; background: var(--navy); }
+.ev-hero__video video { object-position: 50% 40%; }
+
+.js .ev-page, .js .ev-h1 span, .js .ev-dates, .js .ev-lead, .js .ev-card .btns { animation: rise .7s var(--ease) both; }
+.js .ev-h1 span:nth-child(2) { animation-delay: .06s; }
+.js .ev-h1 span:nth-child(3) { animation-delay: .12s; }
+.js .ev-dates { animation-delay: .18s; }
+.js .ev-lead { animation-delay: .24s; }
+.js .ev-card .btns { animation-delay: .3s; }
+.js .ev-hero__video { animation: fade .8s ease .1s both; }
+
+/* ---------- заголовок раздела без номера ---------- */
+.sec-head--ev { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* ---------- снимки, которые открываются на весь экран ---------- */
+.ph {
+  position: relative; display: block; padding: 0; border: 0; border-radius: var(--r-l); overflow: hidden;
+  background: #D6DCE6; cursor: zoom-in; isolation: isolate;
+}
+.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.ph:hover img { transform: scale(1.03); }
+.ph:focus-visible { outline: 3px solid var(--court); outline-offset: 3px; }
+
+/* ряд с одинаковой высотой: ширина каждого снимка по его пропорциям */
+.rows { display: grid; gap: 14px; }
+.row { display: flex; gap: 14px; }
+.row > .ph { flex: var(--r) 1 0; aspect-ratio: var(--r); min-width: 0; }
+.rows--show .row:first-child > .ph:first-child, .rows--show .row:last-child > .ph:last-child { border-radius: var(--r-xl); }
+
+/* ---------- 3. игры ---------- */
+.ev-games { padding-top: 0; }
+.games-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; align-items: end; margin-bottom: 14px; }
+.games-top .h2 { padding: 0 0 6px; }
+.games-big { aspect-ratio: 1616 / 1080; border-radius: var(--r-xl); }
+.row--eq > .ph { aspect-ratio: 4 / 5; flex: 1 1 0; }
+
+/* ---------- 4. зрители ---------- */
+.ev-hall { padding-top: 0; }
+.hall-win { aspect-ratio: 16 / 8; background: var(--navy); }
+.hall-win video { position: absolute; inset: 0; }
+.hall-win::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(11, 22, 48, .62) 0%, rgba(11, 22, 48, 0) 46%); }
+.hall-h { position: absolute; z-index: 2; left: clamp(22px, 3.4vw, 52px); bottom: clamp(18px, 3vw, 44px); color: var(--paper); font-size: clamp(52px, 8.6vw, 148px); }
+
+/* ---------- 5. награждение ---------- */
+.award-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 14px; margin-bottom: 14px; }
+.award-big { aspect-ratio: 1616 / 1080; border-radius: var(--r-xl); }
+.prizes { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.prizes li { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px clamp(20px, 2.6vw, 36px); border-radius: var(--r-l); background: var(--card); }
+.prizes li:first-child { background: var(--lime); }
+.pr-n { font: 700 15px/1.2 var(--f-body); color: var(--ink-2); }
+.prizes li:first-child .pr-n { color: var(--ink); }
+.pr-v { font: 600 clamp(40px, 4.4vw, 76px)/.9 var(--f-head); color: var(--ink); white-space: nowrap; }
+
+/* ---------- 6. все фото: ровные ряды по пропорциям снимков ---------- */
+.ev-gal { padding-top: clamp(48px, 5vw, 80px); }
+.gal { display: flex; flex-wrap: wrap; gap: 10px; }
+.g { flex: calc(var(--r) * 100) 1 calc(var(--r) * clamp(150px, 19vw, 300px)); aspect-ratio: var(--r); border-radius: 16px; }
+.g-end { flex: 1000 1 0; height: 0; }
+.gal.full .g-end { display: none; }
+.note { margin-top: 18px; font: 600 14px/1.4 var(--f-body); color: var(--ink-2); }
+
+/* ---------- 7. кемп ---------- */
+.camp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.camp-text { display: grid; justify-items: start; gap: 24px; }
+.camp-text .h2 { font-size: clamp(40px, 4.6vw, 78px); }
+.camp-dates { white-space: nowrap; }
+.coaches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.coach { background: var(--card); border-radius: var(--r-xl); padding: 12px 12px 24px; }
+.coach-ph { aspect-ratio: 4 / 5; border-radius: var(--r-l); overflow: hidden; background: #D6DCE6; margin-bottom: 18px; }
+.coach-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.coach-n { font: 600 clamp(22px, 1.9vw, 30px)/1 var(--f-head); text-transform: uppercase; margin: 0 10px 8px; }
+.coach-r { margin: 0 10px; color: var(--ink-2); font-size: 15px; }
+
+/* ---------- 8. участие ---------- */
+.ev-join { padding-top: 0; }
+.join { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.join-c { display: grid; justify-items: start; align-content: space-between; gap: 22px; min-height: clamp(300px, 26vw, 400px);
+  padding: clamp(26px, 3.4vw, 52px); border-radius: var(--r-xl); background: var(--card); }
+.join-c .h2 { font-size: clamp(38px, 4.2vw, 70px); max-width: 9em; }
+.join-c .lead { color: var(--ink-2); max-width: 24em; }
+.join-c--navy { background: radial-gradient(120% 100% at 20% 110%, #1E4FB8 0%, #1448A3 24%, #0E2A66 58%, #0B1630 90%); }
+.join-c--navy .h2 { color: var(--paper); }
+.join-c--navy .lead { color: rgba(238, 240, 243, .84); }
+
+/* ---------- просмотр фото ---------- */
+.lb { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+  background: var(--navy); touch-action: pan-y pinch-zoom; animation: fade .25s ease both; }
+.lb[hidden] { display: none; }
+.lb-img { max-width: calc(100vw - 180px); max-height: calc(100svh - 110px); width: auto; height: auto; border-radius: 14px; user-select: none; -webkit-user-drag: none; background: #1a2440; }
+.lb-img.is-step { animation: fade .3s ease both; }
+.lb-b { position: absolute; width: 52px; height: 52px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(238, 240, 243, .92); color: var(--ink); transition: background-color .25s; }
+.lb-b:hover { background: var(--lime); }
+.lb-x { right: 18px; top: 18px; }
+.lb-p { left: 18px; top: calc(50% - 26px); }
+.lb-f { right: 18px; top: calc(50% - 26px); }
+.lb-n { position: absolute; left: 18px; top: 18px; height: 52px; display: flex; align-items: center; padding: 0 20px; border-radius: 999px;
+  background: rgba(238, 240, 243, .12); color: var(--paper); font: 700 14px/1 var(--f-body); }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 1100px) {
+  .ev-hero { grid-template-columns: 1fr; height: auto; }
+  .ev-card { min-height: min(78svh, 640px); }
+  .ev-hero__video { height: auto; width: 100%; aspect-ratio: 4 / 3; }
+  .games-top, .award-top, .camp { grid-template-columns: 1fr; }
+  .prizes { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hall-win { aspect-ratio: 16 / 10; }
+}
+
+@media (max-width: 760px) {
+  .ev-hero { padding: var(--hdr) 10px 10px; gap: 10px; }
+  .ev-card { min-height: 0; padding: 26px 18px 22px; gap: 40px; border-radius: 22px; }
+  .ev-h1 { font-size: clamp(42px, 13vw, 60px); }
+  .ev-dates { font-size: 30px; }
+  .ev-card .btns .pill { flex: 1 1 auto; justify-content: space-between; }
+  .ev-hero__video { aspect-ratio: 4 / 5; border-radius: 22px; }
+  .sec-head--ev { grid-template-columns: 1fr; }
+
+  /* показательный матч: две колонки, горизонтальные снимки на всю ширину */
+  .rows--show { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rows--show .row { display: contents; }
+  .rows--show .ph--p { aspect-ratio: 2 / 3; }
+  .rows--show .ph--l { grid-column: 1 / -1; aspect-ratio: var(--r); }
+  .rows--show .ph--solo { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  .rows--show .ph img { object-position: 50% 30%; }
+  .reveal .rows--show .row[data-reveal] { opacity: 1; transform: none; }
+
+  .row { gap: 8px; }
+  .ph, .games-big, .award-big { border-radius: 18px; }
+  .games-top { gap: 18px; }
+  .row--eq > .ph { aspect-ratio: 3 / 4.4; }
+  .hall-win { aspect-ratio: 4 / 4.4; border-radius: 22px; }
+  .hall-win video { object-position: 50% 50%; }
+  .hall-h { font-size: clamp(46px, 13.6vw, 68px); }
+  .prizes { grid-template-columns: 1fr; }
+  .prizes li { flex-direction: row; justify-content: space-between; align-items: baseline; padding: 18px 18px; }
+  .pr-v { font-size: clamp(34px, 10vw, 46px); }
+  .gal { gap: 6px; }
+  .g { flex-basis: calc(var(--r) * 35vw); border-radius: 12px; }
+  .coaches { grid-template-columns: 1fr; gap: 8px; }
+  .coach { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; align-items: center; align-content: center;
+    border-radius: 22px; padding: 8px 14px 8px 8px; }
+  .coach-ph { grid-row: 1 / 3; aspect-ratio: 1; border-radius: 16px; margin: 0; }
+  .coach-n { font-size: 22px; margin: 0 0 6px; align-self: end; }
+  .coach-r { margin: 0; font-size: 14px; align-self: start; }
+  .join { grid-template-columns: 1fr; gap: 10px; }
+  .join-c { min-height: 0; padding: 26px 18px 22px; border-radius: 22px; }
+  .join-c .pill { align-self: stretch; justify-self: stretch; justify-content: space-between; }
+
+  .lb-img { max-width: 100vw; max-height: calc(100svh - 160px); border-radius: 0; }
+  .lb-p, .lb-f { top: auto; bottom: 22px; }
+  .lb-p { left: calc(50% - 64px); }
+  .lb-f { right: calc(50% - 64px); }
+  .lb-x { right: 12px; top: 12px; }
+  .lb-n { left: 12px; top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb, .lb-img.is-step { animation: none; }
+}
